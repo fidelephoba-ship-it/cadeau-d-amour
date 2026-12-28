@@ -13,7 +13,6 @@ const photos = [
 let index = 0;
 
 function changerPhoto() {
-
     const fond = document.getElementById("fond");
 
     fond.style.backgroundImage =
@@ -23,7 +22,6 @@ function changerPhoto() {
 }
 
 changerPhoto();
-
 setInterval(changerPhoto, 5000);
 
 
@@ -34,32 +32,19 @@ setInterval(changerPhoto, 5000);
 let animationCoeurs = null;
 
 function creerCoeur() {
-
     const zone = document.getElementById("coeurs-flottants");
-
     const coeur = document.createElement("span");
 
     coeur.classList.add("coeur-flottant");
 
-    const formes = [
-        "❤️",
-        "💕",
-        "💖",
-        "💗",
-        "💘"
-    ];
+    const formes = ["❤️", "💕", "💖", "💗", "💘"];
 
     coeur.textContent =
         formes[Math.floor(Math.random() * formes.length)];
 
-    coeur.style.left =
-        Math.random() * 100 + "vw";
-
-    coeur.style.fontSize =
-        (15 + Math.random() * 25) + "px";
-
-    coeur.style.animationDuration =
-        (4 + Math.random() * 4) + "s";
+    coeur.style.left = Math.random() * 100 + "vw";
+    coeur.style.fontSize = (15 + Math.random() * 25) + "px";
+    coeur.style.animationDuration = (4 + Math.random() * 4) + "s";
 
     zone.appendChild(coeur);
 
@@ -70,10 +55,40 @@ function creerCoeur() {
 
 
 /* =========================
-   3. OUVERTURE DU CADEAU
+   3. LECTURE DE LA MUSIQUE
+========================= */
+
+function lancerMusique() {
+    const musique = document.getElementById("musique");
+
+    if (!musique) {
+        console.log("Élément audio introuvable.");
+        return;
+    }
+
+    musique.volume = 1;
+    musique.loop = true;
+
+    const tentative = musique.play();
+
+    if (tentative !== undefined) {
+        tentative.then(function() {
+            console.log("Musique démarrée !");
+        }).catch(function(erreur) {
+            console.log("Lecture audio bloquée :", erreur);
+        });
+    }
+}
+
+
+/* =========================
+   4. OUVERTURE DU CADEAU
 ========================= */
 
 function ouvrirLettre() {
+
+    // Démarrer la musique dès le clic
+    lancerMusique();
 
     // Cacher l'accueil
     document.getElementById("accueil").style.display = "none";
@@ -84,24 +99,10 @@ function ouvrirLettre() {
 
     enveloppeContainer.style.display = "flex";
 
-    // Lancer la musique
-    const musique = document.getElementById("musique");
-
-    musique.play().catch(function(erreur) {
-
-        console.log(
-            "La musique n'a pas démarré :",
-            erreur
-        );
-
-    });
-
     // Ouvrir le rabat
     setTimeout(function() {
-
         document.querySelector(".enveloppe")
             .classList.add("ouverte");
-
     }, 1200);
 
     // Afficher la grande lettre
@@ -118,12 +119,7 @@ function ouvrirLettre() {
 
         // Démarrer les coeurs flottants
         if (animationCoeurs === null) {
-
-            animationCoeurs = setInterval(
-                creerCoeur,
-                450
-            );
-
+            animationCoeurs = setInterval(creerCoeur, 450);
         }
 
     }, 4500);
@@ -131,7 +127,7 @@ function ouvrirLettre() {
 
 
 /* =========================
-   4. SURPRISE FINALE
+   5. SURPRISE FINALE
 ========================= */
 
 function revelerSurprise() {
@@ -142,19 +138,14 @@ function revelerSurprise() {
     const bouton =
         document.getElementById("bouton-surprise");
 
-    // Afficher le message secret
     message.classList.add("visible");
 
-    // Cacher le bouton
     bouton.style.display = "none";
 
-    // Faire défiler vers le message
     setTimeout(function() {
-
         message.scrollIntoView({
             behavior: "smooth",
             block: "center"
         });
-
     }, 300);
 }
